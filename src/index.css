@@ -1,0 +1,232 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap");
+
+@layer base {
+  :root {
+    --background: 45 30% 97%;
+    --foreground: 0 0% 5%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 5%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 5%;
+
+    --primary: 0 0% 5%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 48 96% 89%;
+    --secondary-foreground: 0 0% 5%;
+
+    --muted: 45 20% 92%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 48 96% 89%;
+    --accent-foreground: 0 0% 5%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 5%;
+    --input: 0 0% 5%;
+    --ring: 0 0% 5%;
+
+    --radius: 0.375rem;
+  }
+
+  .dark {
+    --background: 65 14% 9%;
+    --foreground: 45 20% 95%;
+
+    --card: 65 10% 12%;
+    --card-foreground: 45 20% 95%;
+
+    --popover: 65 10% 12%;
+    --popover-foreground: 45 20% 95%;
+
+    --primary: 48 96% 70%;
+    --primary-foreground: 0 0% 5%;
+
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 45 20% 95%;
+
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 0 0% 16%;
+    --accent-foreground: 45 20% 95%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 25%;
+    --input: 0 0% 25%;
+    --ring: 48 96% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "DM Sans", system-ui, sans-serif;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-black tracking-tight;
+    font-family: "Syne", system-ui, sans-serif;
+  }
+}
+
+/* ── Neobrutalist quiz card ── */
+.quiz-card {
+  @apply relative bg-white dark:bg-[#1a1a1a] border-2 border-black dark:border-white/80 rounded-lg p-5 transition-all duration-150 cursor-pointer;
+  box-shadow: 5px 5px 0 #000;
+}
+
+.dark .quiz-card {
+  box-shadow: 5px 5px 0 rgba(255, 255, 255, 0.6);
+}
+
+.quiz-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 #000;
+}
+
+.dark .quiz-card:hover {
+  box-shadow: 7px 7px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* ── Answer options ── */
+.answer-card {
+  @apply relative border-2 border-black dark:border-white/60 rounded-md p-4 transition-all duration-100 bg-white dark:bg-[#1a1a1a];
+}
+
+.answer-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #000;
+}
+
+.dark .answer-card:hover {
+  box-shadow: 3px 3px 0 rgba(255, 255, 255, 0.5);
+}
+
+.answer-card.selected {
+  @apply bg-[#ff90e8] dark:bg-[#7c2d6e] border-black dark:border-[#ff90e8];
+  box-shadow: 3px 3px 0 #000;
+}
+
+.dark .answer-card.selected {
+  box-shadow: 3px 3px 0 rgba(255, 255, 255, 0.5);
+}
+
+.answer-card.correct {
+  @apply border-black bg-[#bbf7d0] dark:bg-[#14532d] dark:border-green-400;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.answer-card.incorrect {
+  @apply border-black bg-[#fecaca] dark:bg-[#7f1d1d] dark:border-red-400;
+  box-shadow: 3px 3px 0 #000;
+}
+
+/* ── Progress bar ── */
+.progress-bar {
+  @apply h-3 w-full overflow-hidden rounded-none border-2 border-black dark:border-white/60 bg-white dark:bg-[#1a1a1a];
+}
+
+.progress-bar div {
+  @apply h-full bg-black dark:bg-[#ff90e8] transition-all duration-300;
+}
+
+/* ── Results container ── */
+.results-container {
+  @apply space-y-6 border-2 border-black dark:border-white/60 rounded-lg bg-white dark:bg-[#1a1a1a] p-6;
+  box-shadow: 5px 5px 0 #000;
+}
+
+.dark .results-container {
+  box-shadow: 5px 5px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* ── Neobrutalist button base ── */
+.neo-btn {
+  @apply inline-flex items-center gap-2 px-5 py-2.5 font-bold text-sm border-2 border-black dark:border-white/80 rounded-md transition-all duration-100 bg-white dark:bg-[#1a1a1a] text-black dark:text-white;
+  box-shadow: 3px 3px 0 #000;
+}
+
+.dark .neo-btn {
+  box-shadow: 3px 3px 0 rgba(255, 255, 255, 0.5);
+}
+
+.neo-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #000;
+}
+
+.dark .neo-btn:hover {
+  box-shadow: 5px 5px 0 rgba(255, 255, 255, 0.5);
+}
+
+.neo-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+.neo-btn-primary {
+  @apply inline-flex items-center gap-2 px-5 py-2.5 font-bold text-sm border-2 border-white dark:border-white/80 rounded-md transition-all duration-100 bg-black dark:bg-[#ff90e8] text-white dark:text-black;
+  box-shadow: 3px 3px 0 #d1d5db;
+}
+
+.dark .neo-btn-primary {
+  box-shadow: 3px 3px 0 rgba(255, 255, 255, 0.5);
+}
+
+.neo-btn-primary:hover {
+  @apply bg-zinc-800 text-white dark:bg-[#ff70e0] dark:text-black;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 #d1d5db;
+}
+
+.dark .neo-btn-primary:hover {
+  box-shadow: 5px 5px 0 rgba(255, 255, 255, 0.5);
+}
+
+.neo-btn-primary:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #d1d5db;
+}
+
+/* ── Fade in animation ── */
+.question-enter {
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
